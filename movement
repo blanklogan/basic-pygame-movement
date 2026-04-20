@@ -1,0 +1,49 @@
+from datetime import datetime
+import time
+import pygame
+import tkinter as tk
+
+pygame.init()
+
+
+
+screen = pygame.display.set_mode((640, 640))         #creates window
+
+
+player = pygame.Rect((300, 300, 50, 50))
+                    #x cord, y cord, dimensions
+
+
+
+
+running = True
+
+
+while running:                                    #loop
+
+    screen.fill((0, 0, 0))                     #fills background black constantly 
+
+                #(where, (red, green, blue), what/who)
+    pygame.draw.rect(screen, (200, 0, 0), player)
+
+
+    key = pygame.key.get_pressed()              #simplifies finding what key is pressed
+    if key[pygame.K_a] == True:
+        player.move_ip(-1,0)                    #move left if pressed "a" and other movements below
+    elif key[pygame.K_d] == True:
+        player.move_ip(1,0)   
+    elif key[pygame.K_w] == True:
+        player.move_ip(0,-1)   
+    elif key[pygame.K_s] == True:
+        player.move_ip(0,1)   
+
+    for event in pygame.event.get():              #Checks for every event
+        if event.type == pygame.QUIT:          #if quit is clicked end loop
+            running = False                         #if not done, game wont close
+
+    
+
+    pygame.display.update()                     #screens refreshes and stays updated
+
+
+pygame.quit()                         #close window
